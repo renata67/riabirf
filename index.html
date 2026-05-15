@@ -23,7 +23,6 @@
     align-items: center;
   }
 
-  /* Floating Hearts Background */
   .heart-bg {
     position: absolute;
     color: rgba(255, 255, 255, 0.5);
@@ -49,7 +48,6 @@
     z-index: 10;
   }
 
-  /* CAKE STYLING */
   #cake-container {
     position: relative;
     z-index: 10;
@@ -59,10 +57,7 @@
     filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
   }
 
-  #cake-emoji {
-    font-size: 150px;
-    line-height: 1;
-  }
+  #cake-emoji { font-size: 150px; line-height: 1; }
 
   #cake-number {
     position: absolute;
@@ -76,11 +71,8 @@
     pointer-events: none;
   }
 
-  .bite {
-    transform: scale(0.9) rotate(5deg) !important;
-  }
+  .bite { transform: scale(0.9) rotate(5deg) !important; }
 
-  /* FINAL SCREEN - GLASSMORPHISM */
   #final {
     display: none;
     opacity: 0;
@@ -120,10 +112,8 @@
     font-size: 15px;
     overflow-y: auto;
     text-align: left;
-    padding-right: 10px;
   }
 
-  /* Custom Scrollbar */
   #wish::-webkit-scrollbar { width: 5px; }
   #wish::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 10px; }
 
@@ -137,17 +127,6 @@
   }
 
   @keyframes blink { 50% { opacity: 0; } }
-
-  .decor {
-    position: absolute;
-    z-index: 5;
-    animation: float 4s infinite ease-in-out;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
 </style>
 </head>
 
@@ -155,39 +134,30 @@
 
 <h1 id="title">HAPPY 21ST BIRTHDAY RIA ✨</h1>
 
-<!-- Floating Background Hearts -->
 <div id="heart-container"></div>
 
-<!-- Decorations -->
-<div class="decor" style="top:15%; left:10%; font-size: 40px;">🌸</div>
-<div class="decor" style="top:25%; right:15%; font-size: 35px; animation-delay: 1s;">✨</div>
-<div class="decor" style="bottom:20%; left:12%; font-size: 30px; animation-delay: 2s;">🎀</div>
-
-<!-- CAKE AREA -->
 <div id="cake-container">
   <div id="cake-emoji">🎂</div>
   <div id="cake-number">1</div>
 </div>
 
-<!-- FINAL SCREEN -->
 <div id="final">
   <div class="content-card">
-    <img src="image.jpg" alt="Ria">
+    <img src="image.jpg.JPG" alt="Ria">
     <div id="wish"></div>
     <span id="cursor"></span>
   </div>
   
-  <audio id="music" src="music.mp3"></audio>
-  <audio id="popSound" src="pop.mp3"></audio>
+  <audio id="music" src="music.mp3.mp3" preload="auto"></audio>
+  <audio id="popSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
-  // Create background hearts
   const heartContainer = document.getElementById('heart-container');
-  const symbols = ['❤️', '💖', '✨', '🌸', '☁️'];
-  for (let i = 0; i < 20; i++) {
+  const symbols = ['❤️', '💖', '✨', '🌸'];
+  for (let i = 0; i < 15; i++) {
     const heart = document.createElement('div');
     heart.className = 'heart-bg';
     heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
@@ -206,10 +176,9 @@
   const wish = document.getElementById("wish");
   const cursor = document.getElementById("cursor");
   const music = document.getElementById("music");
-  const popSound = document.getElementById("popSound");
   const title = document.getElementById("title");
 
-  const message = `i don’t even know how to start this properly without it turning into something too long but ig that already says a lot about how much you mean to me. we’ve only known each other for 8 months but it genuinely doesn’t feel like that at all. it’s like you’ve been part of my life in a way that’s way longer and way deeper than i ever expected.\n\nwhen i think about how we know eo it’s kind of crazy how something so simple turned into something this important to me and i don’t think either of us knew back then that we’d end up talking so often and sharing so much and somehow becoming this close 😭 but really i’m really glad it happened i’m really glad it was you.\n\nlike not even being dramatic but you’ve become my comfort person. you’re the person i can talk to when my brain feels too loud or when my day feels off or even when nothing is happening but i just want someone. you really make things feel lighter without even trying and i don’t think you realize how much i love you for that.\n\nand there are so many small things about you that i love like even the random things you say or do stick in my head more than you probably think 😭 also you understand me in a way that’s kind of scary sometimes like we don’t always have to explain everything and you just get it 🤔 that’s something i really value more than i know how to explain.\n\nalso i love how i can just say things that don’t even make sense to anyone else but u just get me. and that’s what makes it even better, i wouldn’t trade that for anything. you actually make my life fun in a way that feels effortless but beyond all that i just want you to know i admire you sm.\n\nand i hope you know that you are appreciated more than you think. not just on good days not just when things are easy but always. i hope you don’t forget that about yourself even when life gets noisy or tiring or overwhelming. knowing you feels like one of those rare things in life that i didn’t expect but ended up being really grateful for. like something that just quietly became important and i really really value that.\n\nso on your birthday i just want you to be happy. i hope you get rest when you need it, laughter that feels easy, people who treat you gently and moments that make you feel seen and loved the way you deserve. i hope this year gives you good things without you having to fight too hard for them.\n\nand happy sweet 21 my twinski :) happy birthday my ria i hope you have a really good day today and everything goes smoothly for you. eat well, rest well, sleep properly and don’t overthink too much, and just take care of yourself okay. hope this year treats you kindly and you stay healthy, happy, and surrounded by good things and good people. you’re always in my prayers and i hope you get to do the things you want, even the small ones, and have days that feel peaceful and easy instead of stressful.\n\nhope you laugh a lot, eat briyani and enjoy your birthday. i’m actually going to work hard so we can meet one day i really wanna hug you so bad 😭😭😭 my twinski my one and only twinski i love you thank you for being the kindest best friend :3`;
+  const message = `i don’t even know how to start this properly without it turning into something too long but ig that already says a lot about how much you mean to me. we’ve only known each other for 8 months but it genuinely doesn’t feel like that at all. it’s like you’ve been part of my life in a way that’s way longer and way deeper than i ever expected.\n\nwhen i think about how we know eo it’s kind of crazy how something so simple turned into something this important to me and i don’t think either of us knew back then that we’d end up talking so often and sharing so much and somehow becoming this close 😭 but really i’m really glad it happened i’m really glad it was you.\n\nlike not even being dramatic but you’ve become my comfort person. you’re the person i can talk to when my brain feels too loud or when my day feels off or even when nothing is happening but i just want someone. you really make things feel lighter without even trying and i don’t think you realize how much i love you for that.\n\nand there are so many small things about you that i love like even the random things you say or do stick in my head more than you probably think 😭 also you understand me in a way that’s kind of scary sometimes like we don’t always have to explain everything and you just get it 🤔 that’s something i really value more than i know how to explain.\n\nalso i love how i can just say things that don’t even make sense to anyone else but u just get me. and that’s what makes it even better, i wouldn’t trade that for anything. you actually make my life fun in a way that feels effortless but beyond all that i just want you to know i admire you sm.\n\nand i hope you know that you are appreciated more than you think. not just on good days not just when things are easy but always. i hope you don’t forget that about yourself even when life gets noisy or tiring or overwhelming. knowing you feels like one of those rare things in life that i didn’t expect but ended up being really grateful for. like something that just quietly became important and i really really value that. so on your birthday i just want you to be happy. i hope you get rest when you need it, laughter that feels easy, people who treat you gently and moments that make you feel seen and loved the way you deserve. i hope this year gives you good things without you having to fight too hard for them.\n\nand happy sweet 21 my twinski :) happy birthday my ria i hope you have a really good day today and everything goes smoothly for you. eat well, rest well, sleep properly and don’t overthink too much, and just take care of yourself okay. hope this year treats you kindly and you stay healthy, happy, and surrounded by good things and good people. you’re always in my prayers and i hope you get to do the things you want, even the small ones, and have days that feel peaceful and easy instead of stressful.\n\nhope you laugh a lot, eat briyani and enjoy your birthday. i’m actually going to work hard so we can meet one day i really wanna hug you so bad 😭😭😭 my twinski my one and only twinski i love you thank you for being the kindest best friend :3`;
 
   function typeText() {
     let charIndex = 0;
@@ -218,7 +187,7 @@
         wish.innerHTML += message[charIndex];
         charIndex++;
         wish.scrollTop = wish.scrollHeight;
-        setTimeout(internalTyping, 20);
+        setTimeout(internalTyping, 25);
       } else {
         cursor.style.display = "none";
       }
@@ -235,15 +204,22 @@
   }
 
   cakeContainer.onclick = () => {
+    // Unlocks audio
+    if (age === 1) {
+        music.play().then(() => {
+            music.pause();
+            music.currentTime = 0;
+        }).catch(e => console.log("Audio waiting..."));
+    }
+
     if (age < maxAge) {
       age++;
       cakeNumber.innerText = age;
       if (age > 10) cakeEmoji.innerText = "🍰";
-      
       cakeContainer.classList.add("bite");
       setTimeout(() => cakeContainer.classList.remove("bite"), 150);
     } else {
-      popSound.play().catch(() => {}); // catch browser block
+      document.getElementById("popSound").play().catch(() => {});
       cakeContainer.style.transform = "scale(0)";
       cakeContainer.style.opacity = "0";
       title.style.opacity = "0";
@@ -254,7 +230,7 @@
         final.style.display = "block";
         setTimeout(() => {
           final.style.opacity = "1";
-          music.play().catch(() => {});
+          music.play().catch(e => console.log("Music error:", e));
           typeText();
         }, 500);
       }, 800);
