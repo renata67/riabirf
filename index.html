@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIA'S 21ST BIRTHDAY BASH</title>
+
+<style>
+  :root {
+    --primary-pink: #ff85a2;
+    --soft-blue: #d9f7ff;
+    --accent-gold: #ffd700;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd6ec 0%, #d9f7ff 100%);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Floating Hearts Background */
+  .heart-bg {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+    z-index: 0;
+    animation: floatUp 10s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  h1 {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(255, 77, 166, 0.4);
+    letter-spacing: 3px;
+    font-size: 1.8rem;
+    z-index: 10;
+  }
+
+  /* CAKE STYLING */
+  #cake-container {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  }
+
+  #cake-emoji {
+    font-size: 150px;
+    line-height: 1;
+  }
+
+  #cake-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -10%);
+    font-size: 45px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 10px rgba(255, 77, 166, 0.8);
+    pointer-events: none;
+  }
+
+  .bite {
+    transform: scale(0.9) rotate(5deg) !important;
+  }
+
+  /* FINAL SCREEN - GLASSMORPHISM */
+  #final {
+    display: none;
+    opacity: 0;
+    width: 90%;
+    max-width: 650px;
+    z-index: 20;
+    transition: opacity 1.5s ease;
+  }
+
+  .content-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #final img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+
+  #wish {
+    width: 100%;
+    height: 350px;
+    color: #444;
+    line-height: 1.8;
+    font-size: 15px;
+    overflow-y: auto;
+    text-align: left;
+    padding-right: 10px;
+  }
+
+  /* Custom Scrollbar */
+  #wish::-webkit-scrollbar { width: 5px; }
+  #wish::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 10px; }
+
+  #cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--primary-pink);
+    margin-left: 2px;
+    animation: blink 0.7s infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .decor {
+    position: absolute;
+    z-index: 5;
+    animation: float 4s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">HAPPY 21ST BIRTHDAY RIA ✨</h1>
+
+<!-- Floating Background Hearts -->
+<div id="heart-container"></div>
+
+<!-- Decorations -->
+<div class="decor" style="top:15%; left:10%; font-size: 40px;">🌸</div>
+<div class="decor" style="top:25%; right:15%; font-size: 35px; animation-delay: 1s;">✨</div>
+<div class="decor" style="bottom:20%; left:12%; font-size: 30px; animation-delay: 2s;">🎀</div>
+
+<!-- CAKE AREA -->
+<div id="cake-container">
+  <div id="cake-emoji">🎂</div>
+  <div id="cake-number">1</div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final">
+  <div class="content-card">
+    <img src="image.jpg" alt="Ria">
+    <div id="wish"></div>
+    <span id="cursor"></span>
+  </div>
+  
+  <audio id="music" src="music.mp3"></audio>
+  <audio id="popSound" src="pop.mp3"></audio>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+  // Create background hearts
+  const heartContainer = document.getElementById('heart-container');
+  const symbols = ['❤️', '💖', '✨', '🌸', '☁️'];
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart-bg';
+    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    heartContainer.appendChild(heart);
+  }
+
+  let age = 1;
+  const maxAge = 21;
+  const cakeContainer = document.getElementById("cake-container");
+  const cakeEmoji = document.getElementById("cake-emoji");
+  const cakeNumber = document.getElementById("cake-number");
+  const final = document.getElementById("final");
+  const wish = document.getElementById("wish");
+  const cursor = document.getElementById("cursor");
+  const music = document.getElementById("music");
+  const popSound = document.getElementById("popSound");
+  const title = document.getElementById("title");
+
+  const message = `i don’t even know how to start this properly without it turning into something too long but ig that already says a lot about how much you mean to me. we’ve only known each other for 8 months but it genuinely doesn’t feel like that at all. it’s like you’ve been part of my life in a way that’s way longer and way deeper than i ever expected.\n\nwhen i think about how we know eo it’s kind of crazy how something so simple turned into something this important to me and i don’t think either of us knew back then that we’d end up talking so often and sharing so much and somehow becoming this close 😭 but really i’m really glad it happened i’m really glad it was you.\n\nlike not even being dramatic but you’ve become my comfort person. you’re the person i can talk to when my brain feels too loud or when my day feels off or even when nothing is happening but i just want someone. you really make things feel lighter without even trying and i don’t think you realize how much i love you for that.\n\nand there are so many small things about you that i love like even the random things you say or do stick in my head more than you probably think 😭 also you understand me in a way that’s kind of scary sometimes like we don’t always have to explain everything and you just get it 🤔 that’s something i really value more than i know how to explain.\n\nalso i love how i can just say things that don’t even make sense to anyone else but u just get me. and that’s what makes it even better, i wouldn’t trade that for anything. you actually make my life fun in a way that feels effortless but beyond all that i just want you to know i admire you sm.\n\nand i hope you know that you are appreciated more than you think. not just on good days not just when things are easy but always. i hope you don’t forget that about yourself even when life gets noisy or tiring or overwhelming. knowing you feels like one of those rare things in life that i didn’t expect but ended up being really grateful for. like something that just quietly became important and i really really value that.\n\nso on your birthday i just want you to be happy. i hope you get rest when you need it, laughter that feels easy, people who treat you gently and moments that make you feel seen and loved the way you deserve. i hope this year gives you good things without you having to fight too hard for them.\n\nand happy sweet 21 my twinski :) happy birthday my ria i hope you have a really good day today and everything goes smoothly for you. eat well, rest well, sleep properly and don’t overthink too much, and just take care of yourself okay. hope this year treats you kindly and you stay healthy, happy, and surrounded by good things and good people. you’re always in my prayers and i hope you get to do the things you want, even the small ones, and have days that feel peaceful and easy instead of stressful.\n\nhope you laugh a lot, eat briyani and enjoy your birthday. i’m actually going to work hard so we can meet one day i really wanna hug you so bad 😭😭😭 my twinski my one and only twinski i love you thank you for being the kindest best friend :3`;
+
+  function typeText() {
+    let charIndex = 0;
+    function internalTyping() {
+      if (charIndex < message.length) {
+        wish.innerHTML += message[charIndex];
+        charIndex++;
+        wish.scrollTop = wish.scrollHeight;
+        setTimeout(internalTyping, 20);
+      } else {
+        cursor.style.display = "none";
+      }
+    }
+    internalTyping();
+  }
+
+  function burstConfetti() {
+    const end = Date.now() + 3000;
+    (function frame() {
+      confetti({ particleCount: 5, spread: 70, origin: { x: Math.random(), y: 0.5 }, colors: ['#ff85a2', '#ffd700', '#ffffff'] });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+  }
+
+  cakeContainer.onclick = () => {
+    if (age < maxAge) {
+      age++;
+      cakeNumber.innerText = age;
+      if (age > 10) cakeEmoji.innerText = "🍰";
+      
+      cakeContainer.classList.add("bite");
+      setTimeout(() => cakeContainer.classList.remove("bite"), 150);
+    } else {
+      popSound.play().catch(() => {}); // catch browser block
+      cakeContainer.style.transform = "scale(0)";
+      cakeContainer.style.opacity = "0";
+      title.style.opacity = "0";
+      burstConfetti();
+
+      setTimeout(() => {
+        cakeContainer.style.display = "none";
+        final.style.display = "block";
+        setTimeout(() => {
+          final.style.opacity = "1";
+          music.play().catch(() => {});
+          typeText();
+        }, 500);
+      }, 800);
+    }
+  };
+</script>
+
+</body>
+</html>
